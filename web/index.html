@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>trama</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>trama</h1>
+    <button id="refresh" type="button">Actualizar estado</button>
+    <span id="message" role="status"></span>
+  </header>
+  <ul class="legend">
+    <li class="up">activo</li>
+    <li class="stale">sin handshake reciente</li>
+    <li class="never">nunca establecido</li>
+    <li class="unknown">sin datos</li>
+    <li class="private">línea discontinua: red privada</li>
+  </ul>
+  <svg id="graph" role="img" aria-label="Grafo de la red"></svg>
+  <script src="graph.js"></script>
+</body>
+</html>

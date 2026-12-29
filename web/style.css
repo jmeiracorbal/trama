@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff; --fg: #1b1f24; --box: #f4f6f8; --line: #8b949e;
+  --up: #1a7f37; --stale: #9a6700; --never: #cf222e; --unknown: #8b949e;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --fg: #e6edf3; --box: #161b22; --up: #3fb950; --stale: #d29922; --never: #f85149; }
+}
+body { margin: 0; padding: 1.5rem; background: var(--bg); color: var(--fg); font: 14px system-ui, sans-serif; }
+header { display: flex; gap: 1rem; align-items: center; }
+h1 { margin: 0; font-size: 1.3rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 1.2rem; padding: 0; list-style: none; }
+.legend li::before { content: ""; display: inline-block; width: 1.2rem; margin-right: .4rem; vertical-align: middle; border-top: 3px solid var(--line); }
+.legend .up::before { border-color: var(--up); }
+.legend .stale::before { border-color: var(--stale); }
+.legend .never::before { border-color: var(--never); }
+.legend .private::before { border-top-style: dashed; }
+svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+rect { fill: var(--box); stroke: var(--line); }
+.root rect { stroke: var(--fg); stroke-width: 2.5; }
+.failed rect { stroke: var(--never); stroke-width: 2.5; }
+text { fill: var(--fg); text-anchor: middle; }
+.name { font-weight: 600; }
+.link { fill: none; stroke-width: 2.5; stroke: var(--unknown); }
+.link.up { stroke: var(--up); }
+.link.stale { stroke: var(--stale); }
+.link.never { stroke: var(--never); }
+.link.private { stroke-dasharray: 7 5; }
+marker path { fill: context-stroke; }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120" role="img" aria-label="trama">
+  <rect width="360" height="120" rx="16" fill="#0f1f38"/>
+  <g stroke="#7fb4ff" stroke-width="4">
+    <path d="M70 34 42 86M70 34 98 86M42 86H98" fill="none"/>
+  </g>
+  <g fill="#e2eaf2">
+    <circle cx="70" cy="34" r="12"/><circle cx="42" cy="86" r="10"/><circle cx="98" cy="86" r="10"/>
+  </g>
+  <text x="132" y="77" fill="#e2eaf2" font-family="Helvetica, Arial, sans-serif" font-size="52" font-weight="700">trama</text>
+</svg>

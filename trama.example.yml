@@ -1,0 +1,25 @@
+# Entry node; the graph hangs the others from it.
+root: hub
+
+network:
+  subnet: 10.0.0.0/24
+  # port: 51820
+  # interface: trama0
+
+nodes:
+  hub:
+    ssh: deploy@hub.example.com
+    ip: 10.0.0.254
+  edge1:
+    ssh: deploy@edge1.example.com
+    ip: 10.0.0.1
+    endpoint: edge1.example.com
+    # private_endpoint: 192.168.1.11
+  edge2:
+    ssh: deploy@edge2.example.com
+    endpoint: edge2.example.com
+    # private_endpoint: 192.168.1.12
+
+links:
+  - [hub, edge1]
+  - [hub, edge2]
