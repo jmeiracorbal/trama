@@ -1,12 +1,12 @@
 # trama
 
-Mantiene una red [WireGuard](https://www.wireguard.com) entre servidores a
-partir de un inventario. Se ejecuta en el equipo local y actúa por SSH: en los
-nodos no queda ningún agente.
+`trama` keeps a [WireGuard](https://www.wireguard.com) network between servers,
+described in an inventory file. It runs on your own computer and works over
+SSH, with no agents on the servers.
 
 ```mermaid
 flowchart LR
-    subgraph local[Equipo local]
+    subgraph local[Your computer]
         I[(trama.yml)] --> T[trama]
     end
     T -->|SSH| H[hub]
@@ -16,9 +16,9 @@ flowchart LR
     H <==>|WireGuard| E2
 ```
 
-- [Instalación](Instalacion)
-- [Inventario](Inventario)
-- [Uso](Uso)
+- [Installation](Installation)
+- [Inventory](Inventory)
+- [Usage](Usage)
 
-Las páginas se editan en la carpeta `.wiki/` del repositorio. Los cambios
-hechos directamente en la wiki se sobrescriben en la siguiente publicación.
+Edit these pages in the `.wiki/` folder of the repository. The next publish
+overwrites changes made directly in the wiki.

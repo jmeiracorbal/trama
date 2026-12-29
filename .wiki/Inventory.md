@@ -1,33 +1,33 @@
-# Inventario
+# Inventory
 
-Por defecto `~/.trama/trama.yml`; otro fichero se indica con `-config`.
+The default file is `~/.trama/trama.yml`. Use `-config` to read another one.
 
-| Campo | Significado |
-|-------|-------------|
-| `root` | Nodo de entrada. Opcional, solo afecta al grafo |
-| `network.subnet` | Rango IPv4 del túnel |
-| `network.port` | Puerto UDP, por defecto `51820` |
-| `network.interface` | Nombre de la interfaz, por defecto `trama0` |
-| `nodes.*.ssh` | `[usuario@]host` o alias de `~/.ssh/config` |
-| `nodes.*.ip` | IP en el túnel. Opcional: se asigna una libre y se conserva |
-| `nodes.*.endpoint` | Dirección pública del nodo, sin puerto |
-| `nodes.*.private_endpoint` | Dirección en una red privada existente |
-| `links` | Parejas de nodos que se conectan, en ambos sentidos |
+| Field | Meaning |
+|-------|---------|
+| `root` | Entry node. Optional, only affects the graph |
+| `network.subnet` | IPv4 range of the tunnel |
+| `network.port` | UDP port, `51820` by default |
+| `network.interface` | Interface name, `trama0` by default |
+| `nodes.*.ssh` | `[user@]host` or an alias from `~/.ssh/config` |
+| `nodes.*.ip` | Tunnel IP. Optional: a free one is assigned and kept |
+| `nodes.*.endpoint` | Public address of the node, without port |
+| `nodes.*.private_endpoint` | Address in an existing private network |
+| `links` | Pairs of nodes that connect, in both directions |
 
-Un enlace usa `private_endpoint` cuando los dos nodos lo declaran; en otro caso
-usa `endpoint`. Con varias redes privadas distintas no se debe declarar en
-nodos que no compartan red.
+A link uses `private_endpoint` when both nodes declare it, and `endpoint`
+otherwise. If there are several separate private networks, declare it only on
+nodes that share one.
 
-## Qué dirección usa un enlace
+## Which address a link uses
 
 ```mermaid
 flowchart TD
-    A[Enlace entre dos nodos] --> B{¿Ambos tienen private_endpoint?}
-    B -->|Sí| C[Red privada]
-    B -->|No| D[endpoint público]
+    A[Link between two nodes] --> B{Do both have private_endpoint?}
+    B -->|Yes| C[Private network]
+    B -->|No| D[Public endpoint]
 ```
 
-## Solo red pública
+## Public network only
 
 ```yaml
 root: hub
@@ -57,7 +57,7 @@ flowchart LR
     H <-->|hub.example.com / edge2.example.com| E2[edge2]
 ```
 
-## Solo red privada
+## Private network only
 
 ```yaml
 root: hub
@@ -79,10 +79,10 @@ flowchart LR
     H[hub] <-->|192.168.1.10 / 192.168.1.11| E1[edge1]
 ```
 
-## Un nodo fuera de la red privada
+## One node outside the private network
 
-`hub` necesita las dos direcciones: la privada para `edge1` y la pública para
-que `edge2` pueda llamarle.
+`hub` needs both addresses: the private one for `edge1`, and the public one so
+that `edge2` can reach it.
 
 ```yaml
 root: hub
@@ -106,6 +106,6 @@ links:
 
 ```mermaid
 flowchart LR
-    H[hub] <-->|red privada| E1[edge1]
+    H[hub] <-->|private network| E1[edge1]
     H <-->|internet| E2[edge2]
 ```

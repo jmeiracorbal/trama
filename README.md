@@ -72,7 +72,7 @@ WireGuard configuration.
 
 ## Documentation
 
-**[Wiki](https://github.com/jmeiracorbal/trama/wiki)** (in Spanish)
+**[Wiki](https://github.com/jmeiracorbal/trama/wiki)**
 
 ## License
 
