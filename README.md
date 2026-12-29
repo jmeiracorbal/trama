@@ -5,30 +5,31 @@
 <p align="center">
   <a href="https://github.com/jmeiracorbal/trama/releases"><img alt="Release" src="https://img.shields.io/github/v/release/jmeiracorbal/trama?label=release&amp;labelColor=e2eaf2&amp;color=0f1f38"></a>
   <img alt="Go" src="https://img.shields.io/github/go-mod/go-version/jmeiracorbal/trama?labelColor=e2eaf2&amp;color=0f1f38">
-  <img alt="Plataformas" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-0f1f38?labelColor=e2eaf2">
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-0f1f38?labelColor=e2eaf2">
 </p>
 
-`trama` mantiene una red WireGuard entre servidores a partir de un inventario.
-Se ejecuta en el equipo local y actúa por SSH, sin agentes en los nodos.
+`trama` keeps a WireGuard network between servers, described in a single
+inventory file. It runs on your own computer and works over SSH, with no agents
+on the servers.
 
-## Instalación
+## Install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/jmeiracorbal/trama/main/install.sh | sh
 ```
 
-## Uso
+## Usage
 
 ```bash
-trama trust            # acepta la huella SSH de cada nodo
-trama apply -dry-run   # muestra los cambios
-trama apply            # configura la red
-trama status           # estado de cada enlace
-trama ui               # grafo en http://127.0.0.1:8787
+trama trust            # accept each node's SSH fingerprint
+trama apply -dry-run   # show the changes
+trama apply            # configure the network
+trama status           # state of every link
+trama ui               # graph at http://127.0.0.1:8787
 ```
 
-El inventario está en `~/.trama/trama.yml`.
+The inventory lives in `~/.trama/trama.yml`.
 
-## Documentación
+## Documentation
 
-**[Wiki](https://github.com/jmeiracorbal/trama/wiki)**
+**[Wiki](https://github.com/jmeiracorbal/trama/wiki)** (in Spanish)

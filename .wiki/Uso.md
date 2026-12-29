@@ -8,6 +8,22 @@
 | `trama status` | Último handshake de cada enlace |
 | `trama ui` | Grafo de la red en `http://127.0.0.1:8787` |
 
+## Qué hace `apply`
+
+```mermaid
+sequenceDiagram
+    participant T as trama
+    participant N as Nodos
+    T->>N: Lee el estado de todos
+    N-->>T: Configuración y clave pública
+    T->>T: Asigna las IP
+    T->>N: Instala WireGuard y genera claves si faltan
+    N-->>T: Claves públicas
+    T->>N: Escribe la configuración que haya cambiado
+```
+
+Con `-dry-run` solo se lee el estado y se muestran los cambios.
+
 ## Comportamiento
 
 - Las claves privadas se generan en cada nodo y no salen de él.
@@ -18,6 +34,12 @@
 
 Es de solo lectura, consulta los nodos por SSH y solo escucha en direcciones
 locales.
+
+```mermaid
+flowchart LR
+    B[Navegador] --> U["trama ui<br/>127.0.0.1:8787"]
+    U -->|SSH| N[Nodos]
+```
 
 | Línea | Significado |
 |-------|-------------|

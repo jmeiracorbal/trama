@@ -1,4 +1,5 @@
-package main
+// Package mesh plans and applies a WireGuard network over SSH.
+package mesh
 
 import (
 	"bytes"

@@ -18,6 +18,15 @@ Un enlace usa `private_endpoint` cuando los dos nodos lo declaran; en otro caso
 usa `endpoint`. Con varias redes privadas distintas no se debe declarar en
 nodos que no compartan red.
 
+## Qué dirección usa un enlace
+
+```mermaid
+flowchart TD
+    A[Enlace entre dos nodos] --> B{¿Ambos tienen private_endpoint?}
+    B -->|Sí| C[Red privada]
+    B -->|No| D[endpoint público]
+```
+
 ## Solo red pública
 
 ```yaml
@@ -42,6 +51,12 @@ links:
   - [hub, edge2]
 ```
 
+```mermaid
+flowchart LR
+    H[hub] <-->|hub.example.com / edge1.example.com| E1[edge1]
+    H <-->|hub.example.com / edge2.example.com| E2[edge2]
+```
+
 ## Solo red privada
 
 ```yaml
@@ -57,6 +72,11 @@ nodes:
     private_endpoint: 192.168.1.11
 links:
   - [hub, edge1]
+```
+
+```mermaid
+flowchart LR
+    H[hub] <-->|192.168.1.10 / 192.168.1.11| E1[edge1]
 ```
 
 ## Un nodo fuera de la red privada
@@ -82,4 +102,10 @@ nodes:
 links:
   - [hub, edge1]
   - [hub, edge2]
+```
+
+```mermaid
+flowchart LR
+    H[hub] <-->|red privada| E1[edge1]
+    H <-->|internet| E2[edge2]
 ```

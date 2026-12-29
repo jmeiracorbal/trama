@@ -14,6 +14,17 @@ export PATH="$HOME/.trama/bin:$PATH"
 
 Para desinstalar se borra `~/.trama`, después de guardar `trama.yml`.
 
+## Qué hace el instalador
+
+```mermaid
+flowchart TD
+    A[install.sh] --> B[Detecta sistema y arquitectura]
+    B --> C[Descarga la última release y checksums.txt]
+    C --> D{¿Coincide el checksum?}
+    D -->|Sí| E[Instala en ~/.trama/bin]
+    D -->|No| F[Se detiene sin instalar]
+```
+
 ## Requisitos
 
 - Equipo local: cliente `ssh` con acceso por clave a los nodos.
@@ -23,5 +34,5 @@ Para desinstalar se borra `~/.trama`, después de guardar `trama.yml`.
 ## Desde el código
 
 ```bash
-go build -o trama .
+go build -o trama ./cmd/trama
 ```

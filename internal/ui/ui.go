@@ -1,4 +1,5 @@
-package main
+// Package ui serves a read-only web view of the network.
+package ui
 
 import (
 	"embed"
@@ -9,6 +10,8 @@ import (
 	"net"
 	"net/http"
 	"time"
+
+	"github.com/jmeiracorbal/trama/internal/mesh"
 )
 
 //go:embed web
@@ -38,7 +41,7 @@ type graph struct {
 }
 
 // buildGraph draws the inventory; a nil report leaves every link unknown.
-func buildGraph(c *Config, report *Report, now time.Time) graph {
+func buildGraph(c *mesh.Config, report *mesh.Report, now time.Time) graph {
 	g := graph{Nodes: []graphNode{}, Links: []graphLink{}}
 	for _, name := range c.Names() {
 		n := graphNode{Name: name, IP: c.Nodes[name].IP, Root: name == c.Root}
@@ -68,7 +71,7 @@ func buildGraph(c *Config, report *Report, now time.Time) graph {
 	return g
 }
 
-func linkState(report *Report, a, b string, now time.Time) string {
+func linkState(report *mesh.Report, a, b string, now time.Time) string {
 	state := "unknown"
 	if report == nil {
 		return state
@@ -90,21 +93,21 @@ func linkState(report *Report, a, b string, now time.Time) string {
 }
 
 // uiHandler is read only. The inventory is read again on every request.
-func uiHandler(path string, run Runner) (http.Handler, error) {
+func uiHandler(path string, run mesh.Runner) (http.Handler, error) {
 	static, err := fs.Sub(webFiles, "web")
 	if err != nil {
 		return nil, err
 	}
 	serveGraph := func(live bool) http.HandlerFunc {
 		return func(w http.ResponseWriter, _ *http.Request) {
-			c, err := LoadConfig(path)
+			c, err := mesh.LoadConfig(path)
 			if err != nil {
 				http.Error(w, err.Error(), http.StatusInternalServerError)
 				return
 			}
-			var report *Report
+			var report *mesh.Report
 			if live {
-				r := Collect(c, run)
+				r := mesh.Collect(c, run)
 				report = &r
 			}
 			w.Header().Set("Content-Type", "application/json")
@@ -132,13 +135,13 @@ func isLoopback(host string) bool {
 	return host == "localhost" || (ip != nil && ip.IsLoopback())
 }
 
-// ServeUI serves the web view on a loopback address; it shows the whole network.
-func ServeUI(path, listen string, run Runner, out io.Writer) error {
+// Serve serves the web view on a loopback address; it shows the whole network.
+func Serve(path, listen string, run mesh.Runner, out io.Writer) error {
 	host, _, err := net.SplitHostPort(listen)
 	if err != nil || !isLoopback(host) {
 		return fmt.Errorf("-listen %q must be a loopback address with a port", listen)
 	}
-	if _, err := LoadConfig(path); err != nil {
+	if _, err := mesh.LoadConfig(path); err != nil {
 		return err
 	}
 	handler, err := uiHandler(path, run)

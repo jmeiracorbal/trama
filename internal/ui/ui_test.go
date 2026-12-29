@@ -1,4 +1,4 @@
-package main
+package ui
 
 import (
 	"errors"
@@ -8,10 +8,22 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/jmeiracorbal/trama/internal/mesh"
 )
 
+const sample = `
+root: hub
+network: {subnet: 10.0.0.0/24}
+nodes:
+  hub:   {ssh: hub, ip: 10.0.0.254}
+  edge1: {ssh: edge1, endpoint: edge1.example.com, private_endpoint: 192.168.1.1}
+  edge2: {ssh: edge2, endpoint: edge2.example.com, private_endpoint: 192.168.1.2}
+links: [[hub, edge1], [hub, edge2], [edge1, edge2]]
+`
+
 func TestGraphStatesAndDirection(t *testing.T) {
-	c, err := ParseConfig([]byte("root: hub\n" + sample))
+	c, err := mesh.ParseConfig([]byte(sample))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -25,8 +37,8 @@ func TestGraphStatesAndDirection(t *testing.T) {
 		}
 		return "", errors.New("unreachable")
 	}
-	report := Collect(c, run)
-	report.Observations = append(report.Observations, Observation{From: "edge2", To: "hub"})
+	report := mesh.Collect(c, run)
+	report.Observations = append(report.Observations, mesh.Observation{From: "edge2", To: "hub"})
 	g := buildGraph(c, &report, now)
 	got := map[string]graphLink{}
 	for _, l := range g.Links {
@@ -44,7 +56,7 @@ func TestGraphStatesAndDirection(t *testing.T) {
 }
 
 func TestUIHandler(t *testing.T) {
-	h, err := uiHandler("trama.example.yml", nil)
+	h, err := uiHandler("../../trama.example.yml", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -64,7 +76,7 @@ func TestUIHandler(t *testing.T) {
 	if w := get("evil.example:8787", "/api/graph"); w.Code != 403 {
 		t.Errorf("foreign host: %d", w.Code)
 	}
-	if err := ServeUI("trama.example.yml", "0.0.0.0:8787", nil, nil); err == nil {
+	if err := Serve("../../trama.example.yml", "0.0.0.0:8787", nil, nil); err == nil {
 		t.Error("public listen address accepted")
 	}
 }

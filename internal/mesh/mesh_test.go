@@ -1,4 +1,4 @@
-package main
+package mesh
 
 import (
 	"errors"
@@ -18,7 +18,7 @@ links: [[hub, edge1], [hub, edge2], [edge1, edge2]]
 `
 
 func TestExampleConfigIsValid(t *testing.T) {
-	data, err := os.ReadFile("trama.example.yml")
+	data, err := os.ReadFile("../../trama.example.yml")
 	if err != nil {
 		t.Fatal(err)
 	}

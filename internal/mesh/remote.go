@@ -1,4 +1,4 @@
-package main
+package mesh
 
 import (
 	"bytes"
@@ -41,7 +41,8 @@ func Trust(c *Config, connect func(target string) error, out io.Writer) error {
 	return errors.Join(failed...)
 }
 
-func interactiveSSH(target string) error {
+// InteractiveSSH connects using the terminal, so ssh can ask about new hosts.
+func InteractiveSSH(target string) error {
 	cmd := exec.Command("ssh", "-o", "StrictHostKeyChecking=ask", "-o", "PasswordAuthentication=no",
 		"-o", "KbdInteractiveAuthentication=no", "-o", "ConnectTimeout=10", target, "exit")
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
