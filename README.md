@@ -9,39 +9,27 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-0f1f38?labelColor=e2eaf2"></a>
 </p>
 
-`trama` keeps a WireGuard network between servers, described in a single
-inventory file. It runs on your own computer and works over SSH, with no agents
-on the servers.
-
-## Requirements
-
-- Your computer: macOS or Linux (amd64 or arm64), with `curl` and an `ssh`
-  client that logs in to the servers with a key.
-- Servers: Linux with systemd, and `root` or passwordless `sudo`. WireGuard is
-  installed with `apt-get` when missing.
-- Firewall: `51820/udp` open on the servers that others connect to.
+`trama` keeps a WireGuard network between your servers. It runs on your
+computer and works over SSH, with no agents on the servers.
 
 ## Install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/jmeiracorbal/trama/main/install.sh | sh
+export PATH="$HOME/.trama/bin:$PATH"   # add to your shell profile
 ```
 
-The binary goes to `~/.trama/bin`. Add it to your `PATH`, for instance in your
-shell profile:
+You need:
 
-```bash
-export PATH="$HOME/.trama/bin:$PATH"
-```
+- macOS or Linux, with SSH key access to the servers.
+- Linux servers with systemd, and `root` or passwordless `sudo`.
+- `51820/udp` open on the servers that receive connections.
 
-Running the install command again updates to the latest release.
-
-## Quick start
+## Use
 
 Describe the network in `~/.trama/trama.yml`:
 
 ```yaml
-root: hub
 network:
   subnet: 10.0.0.0/24
 nodes:
@@ -55,24 +43,15 @@ links:
   - [hub, edge1]
 ```
 
-Then:
-
 ```bash
-trama trust            # accept each node's SSH fingerprint
+trama trust            # accept each server's SSH fingerprint
 trama apply -dry-run   # show the changes
 trama apply            # configure the network
 trama status           # state of every link
 trama ui               # graph at http://127.0.0.1:8787
 ```
 
-## Uninstall
-
-`rm -rf ~/.trama` removes the program and the inventory. The servers keep their
-WireGuard configuration.
-
-## Documentation
-
-**[Wiki](https://github.com/jmeiracorbal/trama/wiki)**
+More in the [wiki](https://github.com/jmeiracorbal/trama/wiki).
 
 ## License
 
