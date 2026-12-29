@@ -33,9 +33,41 @@ main() {
   mv "$tmp/trama" "$dir/trama"
 
   echo "trama installed in $dir/trama"
+  add_to_path
+}
+
+# Adds ~/.trama/bin to the PATH in the profile of the user's shell, once.
+add_to_path() {
+  line='export PATH="$HOME/.trama/bin:$PATH"'
+  case "${SHELL##*/}" in
+    zsh) profile="${ZDOTDIR:-$HOME}/.zshrc" ;;
+    bash)
+      if [ "$os" = linux ]; then
+        profile="$HOME/.bashrc"
+      elif [ -f "$HOME/.bash_profile" ]; then
+        profile="$HOME/.bash_profile"
+      else
+        profile="$HOME/.profile"
+      fi
+      ;;
+    fish)
+      profile="$HOME/.config/fish/conf.d/trama.fish"
+      line='fish_add_path "$HOME/.trama/bin"'
+      mkdir -p "$HOME/.config/fish/conf.d"
+      ;;
+    *)
+      echo "Add $dir to your PATH."
+      return
+      ;;
+  esac
+
+  if ! grep -qsF "$line" "$profile"; then
+    printf '\n# trama\n%s\n' "$line" >>"$profile"
+    echo "PATH updated in $profile"
+  fi
   case ":$PATH:" in
     *":$dir:"*) ;;
-    *) echo "Add it to your PATH: export PATH=\"\$HOME/.trama/bin:\$PATH\"" ;;
+    *) echo "Open a new terminal to use trama." ;;
   esac
 }
 

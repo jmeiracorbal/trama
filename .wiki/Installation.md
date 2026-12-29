@@ -5,14 +5,12 @@ curl -fsSL https://raw.githubusercontent.com/jmeiracorbal/trama/main/install.sh 
 ```
 
 The script downloads the latest release for macOS or Linux (amd64 or arm64),
-verifies its checksum and installs the binary in `~/.trama/bin/trama`. It does
-not change your shell configuration, so add the folder to your `PATH`:
+verifies its checksum and installs the binary in `~/.trama/bin/trama`. It also
+adds that folder to the `PATH` in your zsh, bash or fish profile. Open a new
+terminal afterwards.
 
-```bash
-export PATH="$HOME/.trama/bin:$PATH"
-```
-
-To uninstall, save `trama.yml` and delete `~/.trama`.
+To uninstall, save `trama.yml`, delete `~/.trama` and remove the `# trama`
+lines from your shell profile.
 
 ## What the installer does
 
@@ -22,6 +20,7 @@ flowchart TD
     B --> C[Download the latest release and checksums.txt]
     C --> D{Does the checksum match?}
     D -->|Yes| E[Install in ~/.trama/bin]
+    E --> G[Add it to the PATH]
     D -->|No| F[Stop without installing]
 ```
 

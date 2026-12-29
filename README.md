@@ -16,8 +16,9 @@ computer and works over SSH, with no agents on the servers.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/jmeiracorbal/trama/main/install.sh | sh
-export PATH="$HOME/.trama/bin:$PATH"   # add to your shell profile
 ```
+
+Then open a new terminal.
 
 You need:
 
